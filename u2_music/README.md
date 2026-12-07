@@ -34,37 +34,5 @@ src/
     ├── Home.jsx  Library.jsx  AddSong.jsx  NotFound.jsx
 ```
 
-## Reproductor (API de iTunes)
 
-Al darle ▶ a una canción, la app busca su vista previa de 30 segundos en la API gratuita
-de iTunes (sin registro ni clave) y la reproduce dentro de la misma página con una etiqueta `<audio>`.
 
-Para evitar el bloqueo CORS del navegador, la app llama a `/itunes/search?...` (una ruta del
-propio sitio) y esa ruta reenvía la petición a `https://itunes.apple.com/search?...`:
-- `pnpm dev` → proxy en `vite.config.js`
-- Netlify → primera línea de `public/_redirects`
-- Vercel → primera regla de `vercel.json`
-
-## Correr en tu computadora
-
-```bash
-pnpm install
-pnpm dev
-```
-Abre el enlace que aparece (normalmente http://localhost:5173).
-
-## Publicar (Netlify o Vercel)
-
-Ya incluye la configuración para que las rutas funcionen al recargar:
-`public/_redirects` (Netlify) y `vercel.json` (Vercel).
-
-**Opción A — Netlify (arrastrar y soltar, sin GitHub):**
-1. `pnpm build` → se crea la carpeta `dist/`.
-2. Entra a https://app.netlify.com/drop
-3. Arrastra la carpeta `dist` → te da el enlace público.
-
-**Opción B — Vercel con GitHub:**
-1. Sube el proyecto a un repositorio de GitHub.
-2. En https://vercel.com → *Add New → Project* → importa el repositorio.
-3. Vercel detecta Vite solo. Install Command: `pnpm install`, Build: `pnpm build`, Output: `dist`.
-4. *Deploy* → te da el enlace público.
