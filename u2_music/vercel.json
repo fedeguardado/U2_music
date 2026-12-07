@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/itunes/:path*", "destination": "https://itunes.apple.com/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
